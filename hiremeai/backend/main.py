@@ -206,29 +206,36 @@ def parse_resume(resume_text):
     Expected JSON structure:
 
     {
-        "personal_info": {
-            "name": null,
-            "email": null,
-            "phone": null,
-            "location": null,
-            "linkedin": null,
-            "github": null,
-            "portfolio": null
-        },
-        "summary": null,
-        "education": [],
-        "experience": [],
-        "projects": [],
-        "skills": {
-            "languages": [],
-            "frameworks": [],
-            "databases": [],
-            "tools": [],
-            "other": []
-        },
-        "achievements": [],
-        "certifications": []
+        "name": null,
+        "email": null,
+        "phone": null,
+        "total_experience_years": null,
+        "skills": [],
+        "experience": [
+            {
+                "company": null,
+                "role": null,
+                "duration": null,
+                "description": null,
+                "skills_used": []
+            }
+        ],
+        "education": [
+            "Institution, Degree, Field of study, Duration, CGPA"
+        ],
+        "projects": [
+            "Project name, Description, Technologies used, GitHub URL, Live URL"
+        ],
+        "certifications": [
+            "Certification name, Issuing organization, Date"
+        ]
     }
+    - Return exactly the JSON structure provided above.
+    - Do not add extra fields.
+    - Use null for missing string or numeric values.
+    - Use empty arrays for missing collections.
+    - Ensure total_experience_years is a number or null.
+    - Ensure skills_used is an array of strings.
     """
 
     completion = client.chat.completions.create(
@@ -243,7 +250,8 @@ def parse_resume(resume_text):
                 "content": f"Parse the following resume:\n\n{resume_text}"
             }
         ],
-        response_format={"type": "json_object"}
+        response_format={"type": "json_object"},
+        max_completion_tokens = 8192
     )
 
     response_text = completion.choices[0].message.content

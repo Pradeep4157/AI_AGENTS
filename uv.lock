@@ -1,0 +1,19 @@
+version = 1
+revision = 3
+requires-python = ">=3.11"
+
+[manifest]
+members = [
+    "ai-agents",
+    "rag",
+]
+
+[[package]]
+name = "ai-agents"
+version = "0.1.0"
+source = { editable = "." }
+
+[[package]]
+name = "rag"
+version = "0.1.0"
+source = { editable = "RAG" }
