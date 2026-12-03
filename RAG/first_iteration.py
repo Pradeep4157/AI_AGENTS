@@ -14,9 +14,27 @@ client = Groq(api_key = my_api_key)
 
 model = "openai/gpt-oss-20b"
 
+# Initial type of RAG. 
+
+information = {
+    "age" : "Pradeep's age is 23",
+    "net worth" : "Pradeep's net worth is 0"
+}
+
+def retrieve_information(question):
+    question = question.lower()
+    if "age" in question:
+        return information["age"]
+    elif "net worth" in question:
+        return information["net worth"]
+    else:
+        return None
+
 
 def ask_llm(question):
-    sys_prompt = "answer in one line only"
+    context = retrieve_information(question)
+    sys_prompt = f"""answer in one line only. Answer only based on context, do not hallucinate. Context : {context}"""
+    
     system_message = {
         "role" : "system",
         "content" : sys_prompt
@@ -30,4 +48,4 @@ def ask_llm(question):
     answer = response.choices[0].message.content
     print(answer)
 
-ask_llm("hey what's up my guy")
+ask_llm("what is Pradeep's age")
