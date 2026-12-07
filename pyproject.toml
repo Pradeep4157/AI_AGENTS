@@ -7,7 +7,9 @@ authors = [
     { name = "Pradeep4157", email = "krp18539@gmail.com" }
 ]
 requires-python = ">=3.11"
-dependencies = []
+dependencies = [
+    "qdrant-client>=1.20.0",
+]
 
 [project.scripts]
 ai-agents = "ai_agents:main"
