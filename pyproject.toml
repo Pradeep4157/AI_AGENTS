@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.11"
 dependencies = [
+    "langchain-text-splitters>=1.2.0",
     "qdrant-client>=1.20.0",
 ]
 
